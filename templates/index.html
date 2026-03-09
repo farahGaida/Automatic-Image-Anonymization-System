@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<title>AI Image Anonymization</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-gradient-to-br from-blue-50 to-gray-100 min-h-screen flex items-center justify-center">
+
+<div class="bg-white shadow-2xl rounded-2xl p-10 w-full max-w-xl">
+
+<h1 class="text-3xl font-bold text-center text-gray-800 mb-2">
+AI Image Anonymization
+</h1>
+
+<p class="text-center text-gray-500 mb-8">
+Detect and blur windshields and people automatically
+</p>
+
+<form id="uploadForm" method="POST" enctype="multipart/form-data">
+
+<label 
+for="image"
+class="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-xl p-10 cursor-pointer hover:border-blue-500 transition">
+
+<svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-gray-400 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 16l4-4a3 3 0 014 0l4 4m0 0l4-4m-4 4V4"/>
+</svg>
+
+<p class="text-gray-500 text-center">
+Click or drag an image here
+</p>
+
+<input 
+type="file" 
+name="image" 
+id="image"
+required
+class="hidden"
+accept="image/*">
+
+</label>
+
+<div id="previewContainer" class="mt-6 hidden">
+<p class="text-gray-600 mb-2">Preview</p>
+
+<img id="preview" class="rounded-lg shadow-md">
+</div>
+
+<button
+type="submit"
+class="w-full mt-8 bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition"
+>
+Process Image
+</button>
+
+</form>
+
+<div id="loading" class="hidden text-center mt-6">
+
+<div class="animate-spin rounded-full h-10 w-10 border-b-2 border-blue-600 mx-auto"></div>
+
+<p class="text-gray-500 mt-3">
+Processing with AI...
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+const imageInput = document.getElementById("image")
+const preview = document.getElementById("preview")
+const previewContainer = document.getElementById("previewContainer")
+const form = document.getElementById("uploadForm")
+const loading = document.getElementById("loading")
+
+imageInput.addEventListener("change", function(){
+
+const file = this.files[0]
+
+if(file){
+
+preview.src = URL.createObjectURL(file)
+
+previewContainer.classList.remove("hidden")
+
+}
+
+})
+
+form.addEventListener("submit", function(){
+
+loading.classList.remove("hidden")
+
+})
+
+</script>
+
+</body>
+</html>
